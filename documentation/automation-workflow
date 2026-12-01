@@ -1,0 +1,23 @@
+# Security Automation Workflow
+
+## Overview
+
+Shuffle is an open-source Security Orchestration, Automation, and Response (SOAR) platform.
+
+It will be used to automate selected security operations workflows in the SOC lab.
+
+## Planned Workflow
+
+1. Wazuh detects suspicious activity.
+2. A security alert is forwarded to Shuffle.
+3. Shuffle processes the alert.
+4. The workflow performs the configured automation actions.
+5. Relevant incident information is sent to TheHive.
+
+## Integration Status
+
+Shuffle installation and integration with Wazuh and TheHive are pending.
+
+## Expected Outcome
+
+Reduce manual alert handling and demonstrate an automated security incident response workflow.
