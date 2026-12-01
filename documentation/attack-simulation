@@ -1,0 +1,57 @@
+# Attack Simulation
+
+## Overview
+
+Controlled attack simulations are performed in the lab to generate security events and evaluate the detection capabilities of Wazuh.
+
+All testing is performed within the isolated lab environment.
+
+## Test Case 1: SSH Brute-Force Simulation
+
+### Objective
+
+To simulate repeated SSH authentication failures and evaluate whether Wazuh identifies suspicious login activity.
+
+### Tools Used
+- Kali Linux
+- Hydra
+- Ubuntu SSH service
+- Wazuh
+
+### Methodology
+
+1. Start the Ubuntu virtual machine.
+2. Ensure that the SSH service is running.
+3. Use Kali Linux as the attack machine.
+4. Perform a controlled SSH brute-force simulation using Hydra against the Ubuntu SSH service.
+5. Monitor SSH authentication logs on Ubuntu.
+6. Examine the generated security alerts in Wazuh.
+
+### Observations
+
+The Ubuntu authentication logs recorded multiple failed SSH password attempts originating from the Kali Linux machine.
+
+Wazuh Threat Hunting displayed SSH authentication failure events.
+
+### Result
+
+The simulation successfully generated authentication failure events that could be monitored through Wazuh.
+
+## Test Case 2: PowerShell Activity
+
+### Objective
+
+To generate Windows endpoint activity and evaluate Sysmon and Wazuh monitoring capabilities.
+
+### Tools Used
+- Windows PowerShell
+- Sysmon
+- Wazuh Agent
+
+### Methodology
+
+PowerShell activity will be generated on the Windows endpoint and monitored through Sysmon event logs and Wazuh.
+
+### Result
+
+Detection and event forwarding results will be documented after Windows agent connectivity is verified.
