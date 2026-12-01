@@ -1,0 +1,91 @@
+# Setup and Configuration
+
+## 1. Lab Environment
+
+The SOC Automation Lab was created using Oracle VirtualBox and the following systems:
+
+| System | Role |
+|---|---|
+| Windows 11 | Monitoring endpoint |
+| Ubuntu 24.04 LTS | SOC server |
+| Kali Linux | Attack simulation machine |
+
+## 2. Sysmon Installation
+
+Sysmon (System Monitor) is a Microsoft utility that monitors system activities and records them as Windows event logs.
+
+### Installation
+1. Download Sysmon from the official Microsoft Sysinternals website.
+2. Extract the downloaded ZIP file.
+3. Open Command Prompt as Administrator.
+4. Navigate to the extracted directory.
+5. Install Sysmon using the appropriate Sysmon executable and configuration.
+
+### Verification
+
+Open Event Viewer and navigate to:
+
+Applications and Services Logs → Microsoft → Windows → Sysmon.
+
+Verify that Sysmon event logs are available.
+
+## 3. Wazuh Installation
+
+Wazuh is an open-source security monitoring platform that provides SIEM and XDR capabilities.
+
+### Purpose
+- Monitor endpoints and servers.
+- Collect security events.
+- Identify suspicious activities.
+- Generate security alerts.
+
+### Installation and Configuration
+
+Wazuh Manager was installed on the Ubuntu virtual machine.
+
+The Wazuh dashboard was accessed through the browser to monitor security events and manage connected agents.
+
+### Windows Endpoint Integration
+
+The Windows 11 system was configured with:
+- Sysmon
+- Wazuh Agent
+
+The objective is to forward Windows security events to Wazuh Manager for centralized monitoring.
+
+Agent connectivity and event forwarding are being verified.
+
+## 4. TheHive Installation
+
+TheHive is an incident response and case management platform.
+
+### Dependencies
+
+The following components were installed and configured:
+
+- Apache Cassandra
+- Elasticsearch
+- TheHive
+
+### Configuration
+
+TheHive was installed on the Ubuntu SOC server.
+
+Cassandra was configured as the database backend, and Elasticsearch was configured for indexing.
+
+### Access
+
+TheHive web interface:
+
+http://localhost:9000
+
+TheHive is intended to manage security incidents, investigations, and case tracking.
+
+## 5. Configuration Status
+
+- Wazuh Manager: Installed.
+- TheHive: Installed.
+- Cassandra: Installed and running.
+- Elasticsearch: Installed and running.
+- Sysmon: Installed on Windows 11.
+- Windows Wazuh Agent: Connectivity verification in progress.
