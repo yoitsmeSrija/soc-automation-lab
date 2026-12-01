@@ -1,0 +1,30 @@
+# Incident Response and Management
+
+## Overview
+
+TheHive is used as the incident response and case management component of the SOC Automation Lab.
+
+It provides a centralized platform for managing security incidents.
+
+## Planned Incident Handling Process
+
+1. Identify suspicious activity through Wazuh.
+2. Generate a security alert.
+3. Forward relevant alert information through Shuffle.
+4. Create an incident case in TheHive.
+5. Investigate the incident.
+6. Track the incident through its resolution.
+
+## TheHive Configuration
+
+TheHive has been installed on the Ubuntu SOC server with Cassandra and Elasticsearch as supporting components.
+
+## Integration Status
+
+TheHive installation is complete.
+
+Automated alert-to-case integration through Shuffle is pending.
+
+## Expected Outcome
+
+Demonstrate how security alerts can be converted into manageable incidents and tracked through an incident response process.
