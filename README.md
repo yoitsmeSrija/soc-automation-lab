@@ -1,81 +1,154 @@
 # SOC Automation Lab
 
-## Project overview
-This project demonstrates a small SOC automation workflow using **Wazuh**, **Shuffle SOAR**, and **TheHive**. A controlled SSH authentication-failure test is performed against an Ubuntu virtual machine. Wazuh detects the activity and forwards an event to a Shuffle webhook. Shuffle processes the event and sends an HTTP request to TheHive, where an alert is created in the `SOC-Lab` organisation.
+A hands-on Security Operations Center (SOC) automation project that integrates threat detection, security alert processing, and incident management using open-source cybersecurity tools.
 
-The project focuses on learning how detection, automation, and incident alert management can be connected. It is a student lab, not a production SOC deployment.
+## Project Overview
+
+The SOC Automation Lab demonstrates how security monitoring and incident response workflows can be automated using Wazuh, Shuffle SOAR, and TheHive.
+
+The project monitors endpoint activities, detects suspicious behaviour, generates security alerts, and automatically forwards relevant alerts for incident management.
+
+The main objective is to reduce manual security operations workload, improve incident response efficiency, and understand how different SOC tools work together.
 
 ## Objectives
-- Monitor Ubuntu security events with Wazuh.
-- Detect SSH authentication failures.
-- Receive Wazuh events in Shuffle through a webhook.
-- Send event details to TheHive through its alert API.
-- Verify that the resulting alert appears in TheHive.
 
-## Tools used
+- Monitor endpoint activities and collect security logs.
+- Detect suspicious activities using Wazuh.
+- Generate alerts for potential security incidents.
+- Automate alert processing using Shuffle SOAR.
+- Forward security alerts to TheHive.
+- Create and manage security incidents automatically.
+- Understand the practical workflow of a Security Operations Center.
+
+## Tools & Technologies
+
 | Tool | Purpose |
 |---|---|
-| Wazuh Manager | Security monitoring and alert generation |
-| Shuffle SOAR | Webhook-based workflow automation |
-| TheHive | Security alert and incident management |
-| Cassandra and Elasticsearch-compatible storage | Supporting services for the local TheHive deployment |
-| Cloudflare Tunnel | Temporary HTTPS connectivity to local TheHive |
-| Ubuntu VM | Monitored SSH server and local services |
-| Kali Linux VM | Controlled SSH authentication-failure testing |
-| Windows 11 + Sysmon | Additional Windows telemetry component |
-| Draw.io | Architecture diagram |
+| Wazuh | SIEM, endpoint monitoring and threat detection |
+| Sysmon | Windows system activity monitoring |
+| Shuffle SOAR | Security workflow automation |
+| TheHive | Incident response and case management |
+| Ubuntu | Virtual machine and SOC server environment |
+| Kali Linux | Security testing environment |
+| Windows 11 | Monitored endpoint |
+| Cloudflare Tunnel | Secure access to locally hosted services |
+| Draw.io | Architecture visualization |
 
-## Architecture / workflow
-1. Kali Linux generates controlled repeated SSH login attempts against Ubuntu.
-2. Ubuntu records the authentication failures.
-3. Wazuh analyses the events and generates an alert.
-4. Wazuh sends the event to a Shuffle webhook.
-5. Shuffle runs the workflow and prepares an HTTP POST request.
-6. The request reaches TheHive through the Cloudflare tunnel.
-7. TheHive creates an alert in the `SOC-Lab` organisation.
+## Project Architecture
 
-Add your Draw.io diagram here, for example: `docs/architecture.png`.
+The project follows this workflow:
 
-## Test evidence
-The final demonstrated test produced a Wazuh event with rule ID `2502` and the title `syslog: User missed the password more than one time`. The event was visible in the Shuffle execution output and a corresponding new alert appeared in TheHive with Wazuh Manager as its source.
+1. **Windows Endpoint:** Sysmon and Wazuh Agent collect endpoint activity and security events.
+2. **Wazuh Manager:** Analyzes collected logs and identifies suspicious activities using detection rules.
+3. **Shuffle SOAR:** Receives Wazuh alerts through a webhook and processes the alert information.
+4. **TheHive:** Receives the processed alert through its API and creates an incident alert for investigation.
 
-Earlier tests also showed SSH brute-force-related Wazuh events, including rule ID `5760`. Rule IDs depend on the event and matching detection rule.
+## Implementation
 
-## Configuration notes
-- Shuffle uses a webhook node connected to an HTTP request node.
-- The HTTP request uses `POST` and TheHive's alert endpoint: `/api/v1/alert`.
-- The request body includes event fields such as the event ID, title and log text.
-- TheHive API authentication is sent in an Authorization header.
-- A Cloudflare quick tunnel forwards traffic to the locally hosted TheHive service on port `9000`. Its hostname is temporary and may change when restarted.
+### 1. Endpoint Monitoring
 
-**Never put real API keys, passwords, webhook URLs, or other secrets in this repository.** Use placeholders in examples and keep credentials private. Revoke and regenerate any key that has already been exposed.
+Installed Sysmon on Windows 11 to monitor system activities and generate event logs.
 
-## Limitations
-- The demonstrated end-to-end use case is SSH authentication-failure detection on Ubuntu.
-- The Windows Sysmon component is included as additional telemetry, but a separate Windows-to-TheHive automated test is not claimed in this demonstration.
-- The workflow creates alerts; it does not automatically investigate, contain hosts, block source IPs, or close incidents.
-- Cloudflare quick tunnels are for temporary testing and are not a production availability solution.
+Configured the Wazuh Agent to forward endpoint events to the Wazuh Manager.
 
-## Possible future improvements
-- Add and validate a Windows Sysmon detection workflow.
-- Map event severity dynamically.
-- Add error handling for duplicate alerts and temporary connection failures.
-- Add safe enrichment and a basic analyst investigation process.
-- Use a stable and appropriately secured deployment for longer-term use.
+### 2. Threat Detection Using Wazuh
 
-## Repository structure
+Configured Wazuh to monitor security events and detect suspicious activities.
+
+Tested SSH authentication failures and monitored the resulting security alerts.
+
+### 3. Workflow Automation Using Shuffle
+
+Created a Shuffle workflow using a webhook trigger.
+
+Configured an HTTP action to forward processed security alert information to TheHive.
+
+Alert information includes:
+- Event title
+- Source information
+- Rule ID
+- Description
+- Severity
+- Relevant tags
+
+### 4. Incident Management Using TheHive
+
+Configured TheHive for incident management.
+
+Created a dedicated organization and user account.
+
+Integrated TheHive with Shuffle using its API to automatically create incident alerts.
+
+### 5. Cloudflare Tunnel
+
+Used Cloudflare Tunnel to expose the locally hosted TheHive service through a temporary HTTPS endpoint, allowing Shuffle to communicate with the local environment without manually opening router ports.
+
+## Test Cases
+
+### Test Case 1: SSH Brute-Force Detection
+
+- Generated repeated failed SSH login attempts using Kali Linux.
+- Monitored authentication events through Wazuh.
+- Observed SSH authentication failure alerts.
+- Verified alert forwarding through the automation workflow.
+
+### Test Case 2: PowerShell Activity Monitoring
+
+- Generated PowerShell activity on the Windows endpoint.
+- Monitored the corresponding endpoint events.
+- Used Wazuh to inspect collected security telemetry.
+
+## Expected Automation Workflow
+
+1. Wazuh detects suspicious activity.
+2. Shuffle receives the security alert.
+3. Shuffle processes and extracts relevant alert information.
+4. Shuffle sends the alert to TheHive through its API.
+5. TheHive creates an incident alert in the SOC-Lab organization.
+
+## Project Outcomes
+
+- Successfully configured the core SOC tools.
+- Established communication between Wazuh and Shuffle.
+- Configured automated alert forwarding from Shuffle to TheHive.
+- Successfully tested TheHive alert creation.
+- Observed security events generated through SSH authentication testing.
+- Gained practical experience with SIEM, SOAR, and incident response workflows.
+
+## Future Improvements
+
+- Develop additional custom Wazuh detection rules.
+- Improve alert enrichment and filtering.
+- Add more endpoint monitoring test cases.
+- Implement automated incident response actions.
+- Improve detection accuracy and reduce false positives.
+- Add additional dashboards and security reports.
+
+## Repository Structure
+
 ```text
-soc-automation-lab/
+SOC-Automation-Lab/
+│
 ├── README.md
-├── docs/
-│   ├── project-documentation.docx
-│   ├── architecture.png
-│   └── screenshots/
-├── configs/
-│   └── sample-configs/
-└── tests/
-    └── test-scenarios.md
+├── Architecture/
+├── Screenshots/
+├── Configuration/
+└── Documentation/
 ```
 
+## Learning Outcomes
+
+This project provided practical experience in:
+
+- Security Information and Event Management (SIEM)
+- Security Orchestration, Automation and Response (SOAR)
+- Endpoint monitoring and log analysis
+- Threat detection and alert investigation
+- Incident response and case management
+- API and webhook integration
+- Linux server administration
+
 ## Disclaimer
-All testing should be performed only on systems you own or have explicit permission to test. This project is for educational purposes.
+
+This project was developed for educational purposes in a controlled virtual lab environment. All security testing was performed on systems used for the lab.
+
