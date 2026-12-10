@@ -1,0 +1,9 @@
+{
+  "event": "SSH Brute Force",
+  "source": "Kali Linux",
+  "destination": "Ubuntu",
+  "port": 22,
+  "severity": 10,
+  "rule_id": "5760",
+  "description": "Multiple failed SSH login attempts"
+}
