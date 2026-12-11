@@ -71,3 +71,22 @@ Content-Type: application/json
 Authorization: Bearer YOUR_THEHIVE_API_KEY
 
 Note: Replace the placeholders with your actual local configuration when setting up the integration. Never publish real credentials.
+
+
+{
+  "type": "wazuh",
+  "source": "Wazuh Manager",
+  "sourceRef": "$exec.rule_id",
+  "title": "$exec.event",
+  "description": "$exec.description | Source: $exec.source | Destination: $exec.destination | Port: $exec.port",
+  "severity": 3,
+  "tlp": 2,
+  "pap": 2,
+  "tags": [
+    "SOC-Lab",
+    "Wazuh",
+    "Shuffle",
+    "SSH Brute Force"
+  ]
+}
+
