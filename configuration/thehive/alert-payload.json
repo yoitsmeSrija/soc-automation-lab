@@ -1,0 +1,16 @@
+{
+  "type": "wazuh",
+  "source": "Wazuh Manager",
+  "sourceRef": "wazuh-test-001",
+  "title": "SOC Lab - Automated Security Alert",
+  "description": "Test alert automatically generated through Shuffle integration.",
+  "severity": 2,
+  "tlp": 2,
+  "pap": 2,
+  "tags": [
+    "SOC-Lab",
+    "Wazuh",
+    "Shuffle",
+    "Automated"
+  ]
+}
